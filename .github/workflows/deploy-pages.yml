@@ -1,0 +1,50 @@
+name: Refresh AeroPulse dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+      timezone: 'Asia/Shanghai'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture GitHub Actions start time
+        shell: pwsh
+        run: |
+          $chinaTime = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'China Standard Time')
+          "AEROPULSE_ACTION_STARTED_AT=$($chinaTime.ToString('yyyy-MM-dd HH:mm:ss'))" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Fetch AeroPulse data and build dashboard
+        shell: powershell
+        env:
+          AEROPULSE_APP_ID: ${{ secrets.AEROPULSE_APP_ID }}
+          AEROPULSE_APP_SECRET: ${{ secrets.AEROPULSE_APP_SECRET }}
+          AEROPULSE_PUBLIC_KEY: ${{ secrets.AEROPULSE_PUBLIC_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_APP_ID)) { throw 'Missing GitHub Secret: AEROPULSE_APP_ID' }
+          if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_APP_SECRET)) { throw 'Missing GitHub Secret: AEROPULSE_APP_SECRET' }
+          if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_PUBLIC_KEY)) { throw 'Missing GitHub Secret: AEROPULSE_PUBLIC_KEY' }
+          .\AeropulseDailyMail.ps1 -ConfigPath .\config.github.json -PreviewOnly
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
