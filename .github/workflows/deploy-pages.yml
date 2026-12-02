@@ -23,14 +23,14 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Capture GitHub Actions start time
         shell: pwsh
         run: |
           $chinaTime = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'China Standard Time')
           "AEROPULSE_ACTION_STARTED_AT=$($chinaTime.ToString('yyyy-MM-dd HH:mm:ss'))" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Fetch AeroPulse data and build dashboard
-        shell: powershell
+        shell: pwsh
         env:
           AEROPULSE_APP_ID: ${{ secrets.AEROPULSE_APP_ID }}
           AEROPULSE_APP_SECRET: ${{ secrets.AEROPULSE_APP_SECRET }}
@@ -47,4 +47,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
