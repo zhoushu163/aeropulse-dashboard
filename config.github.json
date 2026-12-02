@@ -1,0 +1,25 @@
+{
+  "ApiBaseUrl": "https://www.aeropulse.cloud/server/aero-api/outer",
+  "DeviceId": "",
+  "DeviceName": "WACZ-3 F113a EcoFlow",
+  "DeviceUuid": "",
+  "Location": "WACZ-3/Old KG - F113a/with Filtration",
+  "Devices": [
+    { "Name": "WACZ-3 F113a EcoFlow", "Uuid": "", "Location": "WACZ-3/Old KG - F113a/with Filtration", "Group": "有过滤" },
+    { "Name": "WACZ-1 E104 EcoFlow", "Uuid": "", "Location": "WACZ-1/New KG-E104/with Filtration", "Group": "有过滤" },
+    { "Name": "WACZ-4 F112a", "Uuid": "", "Location": "WACZ-4/Old KG-F112a/no Filtration", "Group": "无过滤" },
+    { "Name": "WACZ-5 Dome", "Uuid": "", "Location": "Dome", "Group": "Dome" },
+    { "Name": "WACZ-2 E105", "Uuid": "", "Location": "WACZ-2/New KG-E105/no Filtration", "Group": "无过滤" }
+  ],
+  "TimeZoneId": "China Standard Time",
+  "Recipient": "",
+  "SubjectPrefix": "AeroPulse空气质量日报",
+  "PublicKeyPath": "config\\aeropulse_public_key.txt",
+  "SecretPath": "%LOCALAPPDATA%\\AeropulseDailyMail\\api-credential.xml",
+  "Reference": {
+    "Name": "常州西太湖室外网络参照",
+    "Latitude": 31.679011,
+    "Longitude": 119.879079,
+    "ApiTimeZone": "Asia/Shanghai"
+  }
+}
