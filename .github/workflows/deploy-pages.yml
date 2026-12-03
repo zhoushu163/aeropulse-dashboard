@@ -3,8 +3,8 @@ name: Refresh AeroPulse dashboard
 on:
   workflow_dispatch:
   schedule:
+    # GitHub Actions uses UTC here: 07/37 UTC = 15/35 Beijing time in winter.
     - cron: '7,37 * * * *'
-      timezone: 'Asia/Shanghai'
 
 permissions:
   contents: read
