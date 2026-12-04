@@ -815,7 +815,7 @@ function Update-AeroHistory {
             usAqi = $ReferenceData.UsAqi
         }
     }
-    @($fresh + $newRecord) | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Path -Encoding UTF8
+    @($fresh) + @($newRecord) | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Path -Encoding UTF8
     return $newRecord
 }
 
