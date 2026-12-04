@@ -4,7 +4,8 @@ param(
     [string]$SampleDataPath,
     [switch]$UseLiveReference,
     [switch]$PreviewOnly,
-    [switch]$Send
+    [switch]$Send,
+    [string]$HistoryPath
 )
 
 Set-StrictMode -Version Latest
@@ -753,7 +754,69 @@ body{padding:18px}.dashboard{max-width:1280px}.top{margin-bottom:12px}.top h1{fo
 @media(max-width:680px){body{padding:10px}.top h1{font-size:22px}.overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.overview article{padding:9px}.overview strong{font-size:21px}.devices{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.device-aqi{grid-template-columns:auto auto}.device-aqi>small{grid-column:1/-1}.analysis-row{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr}.weather{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 "@
-    return $document.Replace('</head>', ($compactCss + '</head>'))
+    $lockedDocument = $document.Replace('</head>', ($compactCss + '</head>'))
+    return $lockedDocument.Replace('</body>', ((Get-AeroPageLockHtml) + '</body>'))
+}
+
+function Get-AeroPageLockHtml {
+    return @'
+<style>.page-lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#10283dcc;backdrop-filter:blur(3px)}.page-lock-card{width:min(360px,calc(100vw - 36px));padding:24px;border-radius:16px;background:#fff;box-shadow:0 18px 55px #0006;text-align:center;color:#13263a}.page-lock-card h2{margin:0 0 8px}.page-lock-card p{margin:0 0 14px;color:#607385;font-size:13px}.page-lock-card input{width:100%;height:42px;box-sizing:border-box;border:1px solid #cbd8e1;border-radius:8px;padding:0 12px;font-size:16px}.page-lock-card button{margin-top:12px;width:100%;height:40px;border:0;border-radius:8px;background:#176b84;color:#fff;cursor:pointer}.page-lock-error{color:#b42318;font-size:12px;margin-top:8px;min-height:18px}body.page-locked>main{filter:blur(14px);pointer-events:none;user-select:none}</style>
+<div class="page-lock" id="pageLock"><div class="page-lock-card"><h2>空气质量看板</h2><p>请输入访问密码后查看数据</p><input id="pageLockPassword" type="password" autocomplete="off" placeholder="访问密码"><button id="pageLockButton">解锁查看</button><div class="page-lock-error" id="pageLockError"></div></div></div>
+<script>(function(){const hash='502f44464cdaf3d236edc43a3f3b5dcacdc1016550e1f5f82cb5f7ef3be2e5d2';document.body.classList.add('page-locked');const input=document.getElementById('pageLockPassword'),button=document.getElementById('pageLockButton'),error=document.getElementById('pageLockError');async function unlock(){const data=new TextEncoder().encode(input.value),buf=await crypto.subtle.digest('SHA-256',data),value=Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('');if(value===hash){document.body.classList.remove('page-locked');document.getElementById('pageLock').remove();sessionStorage.setItem('aeropulse-unlocked','1')}else{error.textContent='密码不正确';input.select()}}if(sessionStorage.getItem('aeropulse-unlocked')==='1'){document.body.classList.remove('page-locked');document.getElementById('pageLock').remove()}button.onclick=unlock;input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()})})();</script>
+'@
+}
+
+function Update-AeroHistory {
+    param(
+        [Parameter(Mandatory)][string]$Path,
+        [Parameter(Mandatory)][array]$Readings,
+        [Parameter(Mandatory)]$ReferenceData,
+        [Parameter(Mandatory)][string]$TimeZoneId
+    )
+    $historyDir = Split-Path $Path -Parent
+    New-Item -ItemType Directory -Force -Path $historyDir | Out-Null
+    $records = @()
+    if (Test-Path -LiteralPath $Path) {
+        try { $records = @(Get-Content -Raw -LiteralPath $Path -Encoding UTF8 | ConvertFrom-Json) }
+        catch { $records = @() }
+    }
+    $now = Get-Date
+    $cutoff = $now.ToUniversalTime().AddDays(-30)
+    $fresh = foreach ($record in $records) {
+        try {
+            if ([DateTime]::Parse([string]$record.capturedAt).ToUniversalTime() -ge $cutoff) { $record }
+        } catch { }
+    }
+    $deviceRows = foreach ($reading in $Readings) {
+        $d = $reading.data
+        [ordered]@{
+            name = [string]$reading.device.DeviceName
+            group = [string]$reading.device.Group
+            location = [string]$reading.device.Location
+            dataTime = [long]$d.dataTime
+            airQuality = $d.airQuality
+            pm25 = $d.pm25
+            pm10 = $d.pm10
+            co2 = $d.co2
+            tvoc = $d.tvoc
+            temperature = $d.temperature
+            humidity = $d.humidity
+        }
+    }
+    $newRecord = [ordered]@{
+        capturedAt = $now.ToUniversalTime().ToString('o')
+        capturedAtLocal = $now.ToString('yyyy-MM-dd HH:mm:ss')
+        devices = @($deviceRows)
+        reference = [ordered]@{
+            name = [string]$ReferenceData.Name
+            dataTime = [string]$ReferenceData.DataTime
+            pm25 = $ReferenceData.Pm25
+            pm10 = $ReferenceData.Pm10
+            usAqi = $ReferenceData.UsAqi
+        }
+    }
+    @($fresh + $newRecord) | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Path -Encoding UTF8
+    return $newRecord
 }
 
 function Save-OutlookMail {
@@ -852,8 +915,17 @@ function Invoke-AeropulseDailyMail {
     $siteDir = Join-Path $projectRoot 'site'
     New-Item -ItemType Directory -Force -Path $siteDir | Out-Null
     $siteIndexPath = Join-Path $siteDir 'index.html'
+    $dashboard = $dashboard.Replace('</header>', '<nav class="history-link"><a href="history.html">历史记录与报表下载</a></nav></header>')
     Set-Content -LiteralPath $siteIndexPath -Value $dashboard -Encoding UTF8
     Write-Host "Pages 首页已生成：$siteIndexPath"
+    $historyFile = if ($HistoryPath) { ConvertTo-AbsoluteProjectPath -Path $HistoryPath -ProjectRoot $projectRoot } else { Join-Path $projectRoot 'data\history.json' }
+    if (-not $SampleDataPath) {
+        Update-AeroHistory -Path $historyFile -Readings @($readings) -ReferenceData $referenceData -TimeZoneId $config.TimeZoneId | Out-Null
+        Copy-Item -LiteralPath $historyFile -Destination (Join-Path $siteDir 'history.json') -Force
+        Write-Host "历史数据已更新（保留最近30天）：$historyFile"
+    }
+    $historyPage = Join-Path $projectRoot 'history.html'
+    if (Test-Path -LiteralPath $historyPage) { Copy-Item -LiteralPath $historyPage -Destination (Join-Path $siteDir 'history.html') -Force }
     if ($PreviewOnly) { return }
 
     $subjectDate = Get-Date -Format 'yyyy-MM-dd'
@@ -865,7 +937,7 @@ function Invoke-AeropulseDailyMail {
 
 if ($MyInvocation.InvocationName -ne '.') {
     try {
-        Invoke-AeropulseDailyMail -ConfigPath $ConfigPath -SampleDataPath $SampleDataPath -UseLiveReference:$UseLiveReference -PreviewOnly:$PreviewOnly -Send:$Send
+        Invoke-AeropulseDailyMail -ConfigPath $ConfigPath -SampleDataPath $SampleDataPath -UseLiveReference:$UseLiveReference -PreviewOnly:$PreviewOnly -Send:$Send -HistoryPath $HistoryPath
     } catch {
         Write-Error $_.Exception.Message
         exit 1
