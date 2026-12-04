@@ -41,7 +41,7 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_APP_ID)) { throw 'Missing GitHub Secret: AEROPULSE_APP_ID' }
           if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_APP_SECRET)) { throw 'Missing GitHub Secret: AEROPULSE_APP_SECRET' }
           if ([string]::IsNullOrWhiteSpace($env:AEROPULSE_PUBLIC_KEY)) { throw 'Missing GitHub Secret: AEROPULSE_PUBLIC_KEY' }
-          .\src\AeropulseDailyMail.ps1 -ConfigPath .\config.github.json -HistoryPath .\data\history.json -PreviewOnly
+          .\AeropulseDailyMail.ps1 -ConfigPath .\config.github.json -HistoryPath .\data\history.json -PreviewOnly
       - name: Persist 30-day history
         shell: pwsh
         run: |
