@@ -73708,5 +73708,83 @@
       "pm10": 239.3,
       "usAqi": 193
     }
+  },
+  {
+    "capturedAt": "2026-12-22T14:01:07.4262676Z",
+    "capturedAtLocal": "2026-12-22 14:01:07",
+    "devices": [
+      {
+        "name": "WACZ-3 F113a EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-3/Old KG - F113a/with Filtration",
+        "dataTime": 1797948060000,
+        "airQuality": 228.0,
+        "pm25": 46.0,
+        "pm10": 60.0,
+        "co2": 514.0,
+        "tvoc": 328.0,
+        "temperature": 16.66,
+        "humidity": 32.0
+      },
+      {
+        "name": "WACZ-1 E104 EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-1/New KG-E104/with Filtration",
+        "dataTime": 1797948060000,
+        "airQuality": 242.0,
+        "pm25": 80.0,
+        "pm10": 87.0,
+        "co2": 477.0,
+        "tvoc": 342.0,
+        "temperature": 14.64,
+        "humidity": 36.0
+      },
+      {
+        "name": "WACZ-4 F112a",
+        "group": "无过滤",
+        "location": "WACZ-4/Old KG-F112a/no Filtration",
+        "dataTime": 1797948060000,
+        "airQuality": 161.15,
+        "pm25": 70.0,
+        "pm10": 81.0,
+        "co2": 533.0,
+        "tvoc": 227.0,
+        "temperature": 16.24,
+        "humidity": 32.0
+      },
+      {
+        "name": "WACZ-5 Dome",
+        "group": "Dome",
+        "location": "Dome",
+        "dataTime": 1797948060000,
+        "airQuality": 31.0,
+        "pm25": 0.0,
+        "pm10": 0.0,
+        "co2": 448.0,
+        "tvoc": 131.0,
+        "temperature": 12.57,
+        "humidity": 74.0
+      },
+      {
+        "name": "WACZ-2 E105",
+        "group": "无过滤",
+        "location": "WACZ-2/New KG-E105/no Filtration",
+        "dataTime": 1797948060000,
+        "airQuality": 153.0,
+        "pm25": 53.0,
+        "pm10": 70.0,
+        "co2": 478.0,
+        "tvoc": 253.0,
+        "temperature": 19.83,
+        "humidity": 28.0
+      }
+    ],
+    "reference": {
+      "name": "常州西太湖室外网络参照",
+      "dataTime": "2026-12-22T22:00",
+      "pm25": 242.1,
+      "pm10": 248.7,
+      "usAqi": 196
+    }
   }
 ]
