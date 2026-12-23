@@ -75660,7 +75660,7 @@
     }
   },
   {
-    "capturedAt": "2026-12-23T01:31:00.2695980Z",
+    "capturedAt": "2026-12-23T01:31:00.269598Z",
     "capturedAtLocal": "2026-12-23 01:31:00",
     "devices": [
       {
@@ -75726,6 +75726,84 @@
         "co2": 470.0,
         "tvoc": 161.0,
         "temperature": 18.18,
+        "humidity": 33.0
+      }
+    ],
+    "reference": {
+      "name": "常州西太湖室外网络参照",
+      "dataTime": "2026-12-23T09:30",
+      "pm25": 216.5,
+      "pm10": 218.4,
+      "usAqi": 251
+    }
+  },
+  {
+    "capturedAt": "2026-12-23T01:42:05.7954535Z",
+    "capturedAtLocal": "2026-12-23 01:42:05",
+    "devices": [
+      {
+        "name": "WACZ-3 F113a EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-3/Old KG - F113a/with Filtration",
+        "dataTime": 1797990120000,
+        "airQuality": 158.35,
+        "pm25": 66.0,
+        "pm10": 79.0,
+        "co2": 490.0,
+        "tvoc": 207.0,
+        "temperature": 19.19,
+        "humidity": 32.0
+      },
+      {
+        "name": "WACZ-1 E104 EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-1/New KG-E104/with Filtration",
+        "dataTime": 1797990120000,
+        "airQuality": 173.75,
+        "pm25": 88.0,
+        "pm10": 92.0,
+        "co2": 458.0,
+        "tvoc": 180.0,
+        "temperature": 14.02,
+        "humidity": 43.0
+      },
+      {
+        "name": "WACZ-4 F112a",
+        "group": "无过滤",
+        "location": "WACZ-4/Old KG-F112a/no Filtration",
+        "dataTime": 1797990120000,
+        "airQuality": 163.25,
+        "pm25": 73.0,
+        "pm10": 82.0,
+        "co2": 514.0,
+        "tvoc": 178.0,
+        "temperature": 15.14,
+        "humidity": 38.0
+      },
+      {
+        "name": "WACZ-5 Dome",
+        "group": "Dome",
+        "location": "Dome",
+        "dataTime": 1797990120000,
+        "airQuality": 97.23,
+        "pm25": 34.0,
+        "pm10": 37.0,
+        "co2": 430.0,
+        "tvoc": 132.0,
+        "temperature": 10.49,
+        "humidity": 78.0
+      },
+      {
+        "name": "WACZ-2 E105",
+        "group": "无过滤",
+        "location": "WACZ-2/New KG-E105/no Filtration",
+        "dataTime": 1797990120000,
+        "airQuality": 158.35,
+        "pm25": 66.0,
+        "pm10": 78.0,
+        "co2": 468.0,
+        "tvoc": 161.0,
+        "temperature": 18.19,
         "humidity": 33.0
       }
     ],
