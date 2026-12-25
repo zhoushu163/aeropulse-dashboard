@@ -82758,7 +82758,7 @@
     }
   },
   {
-    "capturedAt": "2026-12-25T00:30:56.8295970Z",
+    "capturedAt": "2026-12-25T00:30:56.829597Z",
     "capturedAtLocal": "2026-12-25 00:30:56",
     "devices": [
       {
@@ -82833,6 +82833,84 @@
       "pm25": 66.1,
       "pm10": 70.8,
       "usAqi": 163
+    }
+  },
+  {
+    "capturedAt": "2026-12-25T01:01:10.1330075Z",
+    "capturedAtLocal": "2026-12-25 01:01:10",
+    "devices": [
+      {
+        "name": "WACZ-3 F113a EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-3/Old KG - F113a/with Filtration",
+        "dataTime": 1798160460000,
+        "airQuality": 163.95,
+        "pm25": 74.0,
+        "pm10": 83.0,
+        "co2": 470.0,
+        "tvoc": 70.0,
+        "temperature": 16.32,
+        "humidity": 38.0
+      },
+      {
+        "name": "WACZ-1 E104 EcoFlow",
+        "group": "有过滤",
+        "location": "WACZ-1/New KG-E104/with Filtration",
+        "dataTime": 1798160460000,
+        "airQuality": 166.75,
+        "pm25": 78.0,
+        "pm10": 87.0,
+        "co2": 434.0,
+        "tvoc": 55.0,
+        "temperature": 14.46,
+        "humidity": 43.0
+      },
+      {
+        "name": "WACZ-4 F112a",
+        "group": "无过滤",
+        "location": "WACZ-4/Old KG-F112a/no Filtration",
+        "dataTime": 1798160460000,
+        "airQuality": 184.25,
+        "pm25": 103.0,
+        "pm10": 107.0,
+        "co2": 493.0,
+        "tvoc": 64.0,
+        "temperature": 13.07,
+        "humidity": 45.0
+      },
+      {
+        "name": "WACZ-5 Dome",
+        "group": "Dome",
+        "location": "Dome",
+        "dataTime": 1798160460000,
+        "airQuality": 167.45,
+        "pm25": 79.0,
+        "pm10": 89.0,
+        "co2": 384.0,
+        "tvoc": 59.0,
+        "temperature": 8.69,
+        "humidity": 78.0
+      },
+      {
+        "name": "WACZ-2 E105",
+        "group": "无过滤",
+        "location": "WACZ-2/New KG-E105/no Filtration",
+        "dataTime": 1798160460000,
+        "airQuality": 173.05,
+        "pm25": 87.0,
+        "pm10": 92.0,
+        "co2": 443.0,
+        "tvoc": 56.0,
+        "temperature": 15.78,
+        "humidity": 39.0
+      }
+    ],
+    "reference": {
+      "name": "常州西太湖室外网络参照",
+      "dataTime": "2026-12-25T09:00",
+      "pm25": 67.3,
+      "pm10": 72.2,
+      "usAqi": 161
     }
   }
 ]
